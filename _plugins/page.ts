@@ -3,8 +3,10 @@ import type { Page, Translations } from "./content.ts";
 export const site = {
   url: "https://xzonn.top",
   author: "Xzonn",
-  image_cdn: "https://images.xzonn.top/github",
-  static_cdn: "https://cdn.jsdelivr.net/gh/Xzonn/xzonn.github.io@master",
+  image_cdn: process.env.NODE_ENV === "development"
+    ? "https://images.www.localhost/github" : "https://images.xzonn.top/github",
+  static_cdn: process.env.NODE_ENV === "development"
+    ? "" : "https://cdn.jsdelivr.net/gh/Xzonn/xzonn.github.io@master",
 };
 export const search = { application: "ZVIOW9GL6U", index: "xzonn_top", key: "335c8667308137ed2d846141b842d730" };
 export type Heading = { id: string; title: string; level: number; children: Heading[] };

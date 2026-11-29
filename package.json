@@ -7,7 +7,7 @@
   },
   "scripts": {
     "build": "vite build --emptyOutDir && eleventy",
-    "dev": "vite build --mode development && concurrently --kill-others \"vite build --mode development --watch\" \"cross-env NODE_ENV=development eleventy --serve\"",
+    "dev": "cross-env NODE_ENV=development vite build --mode development && concurrently --kill-others \"cross-env NODE_ENV=development vite build --mode development --watch\" \"cross-env NODE_ENV=development eleventy --serve\"",
     "check": "tsc --noEmit",
     "index": "tsx _plugins/algolia.ts",
     "lint": "eslint . --max-warnings 0"
