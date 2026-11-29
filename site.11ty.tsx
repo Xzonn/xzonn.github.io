@@ -41,7 +41,7 @@ function renderEndpoint(endpoint: Endpoint, { pages, posts, translations }: Site
       const url = `${site.url}${page.url}`;
       feed.addItem({ title: page.title!, id: url, link: url, content: page.html,
         date: new Date(timestamp(page.last_modified_at ?? page.date!)), published: new Date(timestamp(page.date!)),
-        category: page.tags.map((name) => ({ name })) });
+        category: page.tags.map((name) => ({ name, term: name })) });
     }
     return feed.atom1();
   }
