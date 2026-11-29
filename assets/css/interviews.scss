@@ -1,5 +1,3 @@
----
----
 /* 访谈 */
 h2 {
   text-align: center;
@@ -9,6 +7,12 @@ h3 {
   padding: 15px 20px;
   border-left: 4px solid #bbb;
   background-color: #f2f2f2;
+
+  [data-bs-theme="dark"] & {
+    color: var(--bs-emphasis-color);
+    background-color: var(--bs-tertiary-bg);
+    border-left-color: var(--bs-border-color);
+  }
 }
 
 .question {

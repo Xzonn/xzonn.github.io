@@ -183,7 +183,7 @@ png文件的分辨率如<a class="xref-table" href="#table-boxart-size"></a>所�
 
 宽屏补丁的位置在SD卡的`/_nds/TWiLightMenu/widescreen/`目录下，命名方式为“<i>游戏代码</i>-<i>CRC16</i>.bin”。游戏代码可按照[译注1](#note-1)的说明获取，而CRC16可以用16进制编辑器（如[HxD](https://mh-nexus.de/en/hxd/)）打开ROM，读取0x015E ~ 0x015F处的内容（小端序）。
 
-如<a class="xref-figure" href="#figure-46fd3b67398273a094d4b7d441865eec10db190fd8b2dcaa.png"></a>所示，该ROM的0x015E ~ 0x015F的数据为`04 2D`，游戏代码为`CPUJ`，则补丁的文件名为`CPUJ-2D04.bin`。注意CRC16是没有用0补齐的。
+如<a class="xref-figure" href="#figure-46fd3b67398273a094d4b7d441865eec.png"></a>所示，该ROM的0x015E ~ 0x015F的数据为`04 2D`，游戏代码为`CPUJ`，则补丁的文件名为`CPUJ-2D04.bin`。注意CRC16是没有用0补齐的。
 
 如果某游戏的汉化版没有可用的宽屏补丁而原版有，那么可以尝试将原版的宽屏补丁复制一份并改成汉化版对应的文件名使用。另外，`/_nds/TWiLightMenu/apfix/`目录下的ips补丁的命名方式同理。
 

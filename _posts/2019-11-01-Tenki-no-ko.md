@@ -1,6 +1,6 @@
 ---
 date: 2019-11-01 12:00
-head_image: https://img1.doubanio.com/view/photo/m/public/p2570059839.webp
+head_image: 5ecc6be2df9b49f7fc3f2442a871f1c8.jpg
 head_image_height: 755
 head_image_width: 540
 last_modified_at: 2020-01-03 23:02

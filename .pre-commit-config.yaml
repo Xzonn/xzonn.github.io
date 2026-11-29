@@ -1,0 +1,13 @@
+repos:
+  - repo: local
+    hooks:
+      - id: eslint
+        name: ESLint
+        entry: pnpm lint
+        language: unsupported
+        pass_filenames: false
+      - id: typecheck
+        name: TypeScript
+        entry: pnpm check
+        language: unsupported
+        pass_filenames: false

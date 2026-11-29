@@ -1256,7 +1256,7 @@ output = gzip_main(field)
 assert bytes(output) == bytes(input)
 ```
 
-根据输出中`found symbol 0x?? of len 6 mapping to 0x??`可以得到霍夫曼树的映射关系。另外可以发现编码后的数据长度为6位，因此需要将byte拆解为bit，然后每6个bit一组转换为字符。然后再将选出所有未在字符串中出现的字符，保证63个字符全部出现并且出现频数一致，打乱后与前面的字符串拼接。这样获得的数据在gzip压缩后就能出现`[What can I say? Mamba out! --KobeBryant]`这句话了。而判断代码中额外进行的`random.shuffle()`操作也需要进行逆向还原，由于已经有了种子，还是比较简单的，和[“从零开始学Python”](#从零开始学Python)这道题的操作是一致的：
+根据输出中`found symbol 0x?? of len 6 mapping to 0x??`可以得到霍夫曼树的映射关系。另外可以发现编码后的数据长度为6位，因此需要将byte拆解为bit，然后每6个bit一组转换为字符。然后再将选出所有未在字符串中出现的字符，保证63个字符全部出现并且出现频数一致，打乱后与前面的字符串拼接。这样获得的数据在gzip压缩后就能出现`[What can I say? Mamba out! --KobeBryant]`这句话了。而判断代码中额外进行的`random.shuffle()`操作也需要进行逆向还原，由于已经有了种子，还是比较简单的，和[“从零开始学Python”](#从零开始学python)这道题的操作是一致的：
 
 ``` python
 import random

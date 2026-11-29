@@ -59,7 +59,7 @@ title: 第三届北京大学信息安全综合能力竞赛个人题解
 
 按照比赛平台提交时的提示，参考题面和官方题解，本题解授权协议为 [CC-BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。因为有官方题面存档，所以不再抄题了。解题代码：[GitHub](https://github.com/Xzonn/PKUGeekGame3rdWriteups)。
 
-赛后交流的时候才知道，原来一些题目采用了“动态flag”机制，不同选手拿到的题目附件甚至都是不一样的，所以每个人得到的结果也会不一样，看上去十分科学。还有，[那位]({% link _posts/2021-05-23-0th-PKU-Geek-Game-Writeups.md %}#小北问答 1202)<span class="you-name">You</span>酱呢？
+赛后交流的时候才知道，原来一些题目采用了“动态flag”机制，不同选手拿到的题目附件甚至都是不一样的，所以每个人得到的结果也会不一样，看上去十分科学。还有，[那位]({% link _posts/2021-05-23-0th-PKU-Geek-Game-Writeups.md %}#小北问答-1202)<span class="you-name">You</span>酱呢？
 
 ## Tutorial
 ### 一眼盯帧

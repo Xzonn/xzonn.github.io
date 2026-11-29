@@ -1,6 +1,7 @@
 # Jekyll
 _drafts/
 _site/
+_data/siteAssets.json
 .sass-cache/
 .jekyll-cache/
 .jekyll-metadata

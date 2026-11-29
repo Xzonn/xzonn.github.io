@@ -1,6 +1,6 @@
 ---
 date: 2020-03-16 21:44
-head_image: https://media.52poke.com/wiki/a/a3/%E5%AE%9D%E5%8F%AF%E6%A2%A6_%E5%9B%BE%E6%A0%87_%E4%B8%AD%E6%96%87.png
+head_image: 9d698d7b60225382631a94c94d32c779.png
 head_image_height: 373
 head_image_width: 500
 info: 本表记录了《宝可梦》系列游戏汉化时间，供后来者查考历史所用。
@@ -137,7 +137,7 @@ title: 《宝可梦》系列游戏汉化时间表
       <td>2018年10月15日</td>
       <td>ACG汉化组、<a href="https://xzonn.top/PokemonChineseTranslationRevise/">Xzonn</a></td>
       <td>基于日版·官方译名</td>
-      <td><img src="https://xzonn.top/PokemonChineseTranslationRevise/assets/images/808b046468c20f4b60a7361413efb8a9.png" alt="精灵宝可梦 白金" style="width: 160px;"></td>
+      <td><img src="808b046468c20f4b60a7361413efb8a9.png" alt="精灵宝可梦 白金" style="width: 160px;"></td>
     </tr>
     <tr>
       <td rowspan="2">ハートゴールド・ソウルシルバー</td>
@@ -152,7 +152,7 @@ title: 《宝可梦》系列游戏汉化时间表
       <td>2020年2月28日</td>
       <td>ACG汉化组、<a href="https://xzonn.top/PokemonChineseTranslationRevise/">Xzonn</a></td>
       <td>基于日版·官方译名</td>
-      <td><img src="https://xzonn.top/PokemonChineseTranslationRevise/assets/images/5545beab7e329331555cfbfe24255b8e.png" alt="精灵宝可梦 心灵之金" style="width: 160px;"><img src="https://xzonn.top/PokemonChineseTranslationRevise/assets/images/3f954e319208266b71d62f2ea3cffa45.png" alt="精灵宝可梦 灵魂之银" style="width: 160px;"></td>
+      <td><img src="5545beab7e329331555cfbfe24255b8e.png" alt="精灵宝可梦 心灵之金" style="width: 160px;"><img src="3f954e319208266b71d62f2ea3cffa45.png" alt="精灵宝可梦 灵魂之银" style="width: 160px;"></td>
     </tr>
     <tr>
       <td rowspan="2">ブラック・ホワイト</td>

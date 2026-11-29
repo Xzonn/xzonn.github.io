@@ -20,29 +20,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ruby/setup-ruby@v1
+      - uses: pnpm/action-setup@v4
         with:
-          ruby-version: '3.2'
-          bundler-cache: true
+          run_install: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: npm
-      - name: Npm
-        run: |
-          npm install
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v4
-      - name: Build Site
-        run: |
-          bundle exec jekyll build --trace --profile --baseurl "${{ steps.pages.outputs.base_path }}"
-        env:
-          JEKYLL_ENV: production
+      - run: pnpm lint
+      - run: pnpm check
+      - run: pnpm build
       - uses: actions/upload-pages-artifact@v3
       - name: Update Algolia index
-        run: |
-          bundle exec jekyll algolia push
+        run: pnpm index
         env:
           ALGOLIA_API_KEY: ${{ secrets.ALGOLIA_API_KEY }}
         if: env.ALGOLIA_API_KEY != ''

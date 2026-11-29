@@ -100,7 +100,7 @@ Psync增加新选项“开口约她”，多次重复可以进入结局U。
 - 真津下餐馆：多次调查电视可以进入结局M。招财猫下方有贴纸1。
 
 {% include figure.html src="https://images.steamusercontent.com/ugc/16522633805532618369/9726C876E86EF8062A7C37C4309468B60283C06D/" width="480" height="270" %}
-{% include figure.html src="https://images.steamusercontent.com/ugc/11741761194748112602/5BC5168FF52609459963300492EDDB83D83135EB/" width="480" height="60" %}
+{% include figure.html src="https://images.steamusercontent.com/ugc/10120674557976565028/1515F089241F570E3D642070AB2F8424707D4E61/" width="480" height="60" %}
 {% include figure.html src="https://images.steamusercontent.com/ugc/11063165933417037219/71481D017D1ABCC2061DAEEC5F3D92B63004BA45/" width="480" height="270" %}
 
 - 港边的仓库区：有QTE环节。左下方黄黑相间处有贴纸2。进入冷冻仓库后左侧货架上有贴纸3。
@@ -473,7 +473,7 @@ Psync，根据手表上的日期“07/16”得知密码是0716。
 
 - 调查生化仓，输入正确密码，获得成就“挚友”。如果密码输错可以进入结局E。
 
-{% include figure.html src="https://images.steamusercontent.com/ugc/15155102235797617052/41551C2AC714D10FAEADB6D2BDC593E274BB6E73/" width="480" height="60" %}
+{% include figure.html src="https://images.steamusercontent.com/ugc/17465759866184036475/366B98A02AF2157D75739F2E8E5FA55DB76C064D/" width="480" height="60" %}
 {% include figure.html src="https://images.steamusercontent.com/ugc/17686961466397355033/B33EF2C64ADF961055A152091B7E6A318E854484/" width="480" height="60" %}
 
 ## Epilogue

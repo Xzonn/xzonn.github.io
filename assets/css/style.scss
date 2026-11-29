@@ -1,5 +1,3 @@
----
----
 :root {
   --author: xzonn;
 }
@@ -51,3 +49,4 @@
 @import "highlight";
 @import "i18n";
 @import "../../node_modules/bootstrap-icons/font/bootstrap-icons";
+@import "../../node_modules/highlight.js/styles/github.css";
