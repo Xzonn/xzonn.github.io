@@ -2,11 +2,10 @@
   --author: xzonn;
 }
 
-@import "../../node_modules/bootstrap/scss/functions";
-@import "variables_override";
+@import "variables";
 
 body {
-  font-family: #{inspect($font-family-sans-serif)};
+  font-family: $font-sans;
 }
 
 .markdown a, a.link-secondary, button.link-secondary, #__next a.underline {

@@ -17,7 +17,7 @@ export function initialize(signal: AbortSignal) {
     searchBox({
       container: ".xz-search-searchbar",
       placeholder: english ? "Please enter keywords" : "请输入关键词",
-      cssClasses: { form: "input-group", input: "form-control", submit: "btn btn-primary", reset: "btn btn-primary" },
+      cssClasses: { form: "xz-search-form", input: "xz-search-input", submit: "xz-search-submit", reset: "xz-search-reset" },
       queryHook(query, refine) { clearTimeout(timeout); timeout = setTimeout(() => refine(query), 500); },
     }),
     hits<SearchRecord>({
@@ -44,8 +44,8 @@ export function initialize(signal: AbortSignal) {
     }),
     pagination({
       container: ".xz-search-pagination",
-      cssClasses: { root: "d-flex justify-content-center", list: "pagination", item: "page-item", link: "page-link",
-        previousPageItem: "d-none", nextPageItem: "d-none", selectedItem: "active", disabledItem: "disabled" },
+      cssClasses: { root: "xz-pagination-bar", list: "xz-pagination", item: "xz-page-item", link: "xz-page-link",
+        previousPageItem: "xz-hidden", nextPageItem: "xz-hidden", selectedItem: "active", disabledItem: "disabled" },
     }),
     configure({ hitsPerPage: 10, filters: `lang:${lang}` }),
     poweredBy({ container: ".xz-search-poweredby" }),

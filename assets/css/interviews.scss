@@ -1,24 +1,25 @@
 /* 访谈 */
-h2 {
+article h2 {
+  padding-left: 0;
+  background-image: none;
   text-align: center;
+
+  &::before {
+    display: none;
+  }
 }
 
-h3 {
-  padding: 15px 20px;
-  border-left: 4px solid #bbb;
-  background-color: #f2f2f2;
-
-  [data-bs-theme="dark"] & {
-    color: var(--bs-emphasis-color);
-    background-color: var(--bs-tertiary-bg);
-    border-left-color: var(--bs-border-color);
-  }
+article h3 {
+  padding: 12px 18px;
+  border-left: 4px solid var(--xz-primary);
+  background-color: var(--xz-surface-muted);
+  border-radius: 0 var(--xz-radius-sm) var(--xz-radius-sm) 0;
 }
 
 .question {
   position: relative;
   padding-left: 2.5em;
-  margin-top: 60px;
+  margin-top: 3rem;
 
   &::before {
     position: absolute;
@@ -26,7 +27,7 @@ h3 {
     left: 0;
     display: block;
     width: 2em;
-    content: '——';
+    content: "——";
   }
 
   h2 + &, h3 + &, h4 + & {
@@ -35,36 +36,61 @@ h3 {
 }
 
 .border-left {
-  padding-left: calc(1em - 5px);
-  border-left: 5px solid;
+  padding-left: calc(1em - 4px);
+  border-left: 4px solid;
 }
 
 .border-blue {
   @extend .border-left;
-  border-color: #009beb;
-  color: #009beb;
+  border-color: #0082c8;
+  color: #0072b0;
+
+  [data-theme="dark"] & {
+    border-color: #4db8ff;
+    color: #66c2ff;
+  }
 }
 
 .border-green {
   @extend .border-left;
-  border-color: #009682;
-  color: #009682;
+  border-color: #008a77;
+  color: #007a68;
+
+  [data-theme="dark"] & {
+    border-color: #3cc4b0;
+    color: #4fd1be;
+  }
 }
 
 .border-orange {
   @extend .border-left;
-  border-color: #f5aa00;
-  color: #f5aa00;
+  border-color: #d48f00;
+  color: #b57800;
+
+  [data-theme="dark"] & {
+    border-color: #f5b935;
+    color: #f5c24c;
+  }
 }
 
 .border-purple {
   @extend .border-left;
   border-color: #6f42c1;
-  color: #6f42c1;
+  color: #6138ab;
+
+  [data-theme="dark"] & {
+    border-color: #a882eb;
+    color: #b492f0;
+  }
 }
 
 .border-red {
   @extend .border-left;
-  border-color: #e60012;
-  color: #e60012;
+  border-color: #cf1d2a;
+  color: #b81824;
+
+  [data-theme="dark"] & {
+    border-color: #f2646d;
+    color: #f57a82;
+  }
 }

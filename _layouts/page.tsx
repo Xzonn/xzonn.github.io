@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from "react";
+import { ArrowDownNarrowWide, ArrowDownWideNarrow, ArrowUpDown } from "lucide-react";
 import { columnFilteringFeature, createFilteredRowModel, createSortedRowModel, rowSortingFeature,
   sortFn_alphanumeric, tableFeatures, useTable, type ColumnDef } from "@tanstack/react-table";
 import type { Article, PageData } from "../_plugins/page.ts";
@@ -19,7 +20,7 @@ function ArticleList({ page, posts, tag }: Pick<PageData, "page" | "posts"> & { 
       cell: ({ row }) => <a href={row.original.url}>{row.original.title}</a> },
     { id: "tags", accessorFn: (post) => post.tags.join(" ") || undefined, header: english ? "Tags" : "标签",
       filterFn: (row, _id, value: string) => row.original.tags.includes(value),
-      cell: ({ row }) => row.original.tags.map((value) => <span className="post-tag-simp badge" key={value}>
+      cell: ({ row }) => row.original.tags.map((value) => <span className="post-tag-simp" key={value}>
         <a href={`${page.url}#${encodeURIComponent(value)}`}>{value}</a>
       </span>) },
     { accessorKey: "date", header: english ? "Created on" : "创建时间" },
@@ -43,35 +44,39 @@ function ArticleList({ page, posts, tag }: Pick<PageData, "page" | "posts"> & { 
     window.windowScroll();
   });
   return <>
-    {!english && <div className="text-center" style={{ fontWeight: "bold", marginBottom: 20 }}>
-      如果您在查找学习资料，请前往<a href="/study/">此处</a>。
-    </div>}
-    <ul className="xz-taglist nav nav-pills">{tags.map(([value, count]) =>
-      <li className="nav-item" id={`tag-${value}`} key={value}>
-        <a className={`nav-link${tag === value ? " active" : ""}`} href={`#${encodeURIComponent(value)}`}>
-          {value || (english ? "ALL" : "全部")} <span className="badge">{count}</span>
+    <ul className="xz-taglist">{tags.map(([value, count]) =>
+      <li id={`tag-${value}`} key={value}>
+        <a className={tag === value ? "active" : undefined} href={`#${encodeURIComponent(value)}`}>
+          {value || (english ? "ALL" : "全部")} <span className="xz-badge">{count}</span>
         </a>
       </li>
     )}</ul>
-    <table className="xz-postlist table">
+    <div className="xz-postlist-wrap"><table className="xz-postlist table no-table">
       <thead>{table.getHeaderGroups().map((group) => <tr key={group.id}>
         {group.headers.map((header) => {
           const direction = header.column.getIsSorted();
-          return <th key={header.id} scope="col" aria-sort={direction === "asc" ? "ascending" : direction === "desc" ? "descending" : "none"}>
+          const Icon = direction === "asc" ? ArrowDownNarrowWide : direction === "desc" ? ArrowDownWideNarrow : ArrowUpDown;
+          return <th key={header.id} className={`xz-col-${header.column.id}`} scope="col"
+            aria-sort={direction === "asc" ? "ascending" : direction === "desc" ? "descending" : "none"}>
             <button type="button" onClick={(event) => {
               if (event.ctrlKey) header.column.clearSorting();
               else header.column.toggleSorting(undefined, event.shiftKey);
             }}>
-              <i className={`bi bi-${direction === "asc" ? "sort-down-alt" : direction === "desc" ? "sort-down" : "arrow-down-up"} float-end`} aria-hidden="true" />
-              <table.FlexRender header={header} />
+              <span><table.FlexRender header={header} /></span>
+              <Icon aria-hidden="true" />
             </button>
           </th>;
         })}
       </tr>)}</thead>
       <tbody>{table.getRowModel().rows.map((row) => <tr data-tags={row.original.tags.join(" ")} key={row.id}>
-        {row.getAllCells().map((cell) => <td key={cell.id}><table.FlexRender cell={cell} /></td>)}
+        {row.getAllCells().map((cell) => {
+          const id = cell.column.id;
+          const label = id === "date" ? (english ? "Created: " : "创建时间：")
+            : id === "last_modified_at" ? (english ? "Updated: " : "修改时间：") : undefined;
+          return <td key={cell.id} className={`xz-col-${id}`} data-label={label}><table.FlexRender cell={cell} /></td>;
+        })}
       </tr>)}</tbody>
-    </table>
+    </table></div>
   </>;
 }
 

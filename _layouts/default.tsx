@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { ArrowUp, BookOpen, Languages, List, PanelRightClose, PanelRightOpen, Search, X } from "lucide-react";
 import type { Page, Translations } from "../_plugins/content.ts";
 import { imageUrl, site, timestamp, type Assets, type Heading, type NavigationData } from "../_plugins/page.ts";
 
@@ -6,52 +7,48 @@ type Translate = (key: string) => string;
 
 function Navigation({ page, alternate, t }: { page: Page; alternate?: string; t: Translate }) {
   const links = [
-    ...(alternate ? [[alternate, t(page.lang === "en" ? "lang-zh-cn" : "lang-en"), "translate"]] : []),
-    [t("header-list-url"), t("header-list"), "card-list"],
-    [t("header-search-url"), t("header-search"), "search"],
+    ...(alternate ? [{ url: alternate, label: t(page.lang === "en" ? "lang-zh-cn" : "lang-en"), Icon: Languages }] : []),
+    { url: t("header-list-url"), label: t("header-list"), Icon: List },
+    { url: t("header-search-url"), label: t("header-search"), Icon: Search },
   ];
-  return <nav className="xz-header navbar navbar-expand-md"><div className="container">
-    <div className="navbar-header">
-      <a href="/" className="xz-navimage navbar-brand" title={t("site-name")}>
-        <img src={`${site.static_cdn}/assets/images/icon_32x32.svg`} alt={t("site-name")} width="32" height="32" />
-      </a>
-      <a href="/" className="navbar-brand">{t("site-name")}</a>
-    </div>
-    <button className="navbar-toggler ms-auto justify-content-end" type="button" data-bs-toggle="collapse" data-bs-target="#xz-navbar" aria-label={t("site-name")}>
-      <span className="navbar-toggler-icon" />
-    </button>
-    <div className="xz-navbar collapse navbar-collapse ms-auto justify-content-end" id="xz-navbar">
-      <ul className="navbar-nav navbar-right">{links.map(([url, label, icon]) =>
-        <li className="nav-item" key={url}><a className={`nav-link${page.url === url ? " active disabled" : ""}`} href={url}>
-          <i className={`bi bi-${icon}`} /> {label}
+  return <header className="xz-header"><div className="xz-header-inner">
+    <a href="/" className="xz-brand" title={t("site-name")}>
+      <img src={`${site.static_cdn}/assets/images/icon_32x32.svg`} alt="" width="30" height="30" />
+      <span>{t("site-name")}</span>
+    </a>
+    <nav aria-label={t("site-name")}>
+      <ul className="xz-nav">{links.map(({ url, label, Icon }) =>
+        <li key={url}><a className={`xz-nav-link${page.url === url ? " active" : ""}`} href={url} aria-label={label}>
+          <Icon aria-hidden="true" /><span className="xz-nav-label">{label}</span>
         </a></li>
       )}</ul>
-    </div>
-  </div></nav>;
+    </nav>
+  </div></header>;
 }
 
 function ArticleHeading({ page, t }: { page: Page; t: Translate }) {
   const cover = imageUrl(page.head_image);
-  return <div className="xz-heading jumbotron">
-    {cover && <div className="xz-heading-image" style={{ backgroundImage: `url(${cover})` }} />}
-    <div className="container"><div className="xz-heading-text">
-      {page.date && !page.no_date && <div className="xz-meta-create-top">{page.date.slice(0, 10).split("-").map(Number).join(".")}</div>}
+  const hasDates = (page.date && !page.no_date) || (page.last_modified_at && !page.no_date);
+  return <section className="xz-banner">
+    {cover && <div className="xz-banner-bg" style={{ backgroundImage: `url(${cover})` }} />}
+    <div className="xz-banner-inner"><div className="xz-banner-main">
+      {hasDates && <div className="xz-meta-infomation">
+        {page.date && !page.no_date && <span className="xz-meta-create-top">{page.date.slice(0, 10).split("-").map(Number).join(".")}</span>}
+        {page.last_modified_at && !page.no_date && <time className="xz-meta-update" dateTime={timestamp(page.last_modified_at)}>{page.last_modified_at}</time>}
+      </div>}
       {page.title && <h1>{page.title}</h1>}
       {page.info && <p className="xz-meta-summary" dangerouslySetInnerHTML={{ __html: page.info }} />}
-      {(page.last_modified_at || page.tags.length > 0) && <div className="xz-meta-infomation">
-        {page.last_modified_at && !page.no_date && <time className="xz-meta-update" dateTime={timestamp(page.last_modified_at)}>{page.last_modified_at}</time>}
-        {page.tags.length > 0 && <ul className="xz-meta-tags">{page.tags.map((tag) =>
-          <li key={tag}><a href={`${t("header-list-url")}#${tag}`}>{tag}</a></li>
-        )}</ul>}
-      </div>}
+      {page.tags.length > 0 && <ul className="xz-meta-tags">{page.tags.map((tag) =>
+        <li key={tag}><a href={`${t("header-list-url")}#${tag}`}>{tag}</a></li>
+      )}</ul>}
     </div></div>
-  </div>;
+  </section>;
 }
 
 function TableOfContents({ headings, submenu = false }: { headings: Heading[]; submenu?: boolean }) {
-  return <ul className={submenu ? "nav flex-column" : "xz-sidenav-list nav flex-column"}>
-    {headings.map((heading) => <li key={heading.id} className="nav-item">
-      <a href={`#${heading.id}`} className="nav-link">{heading.title}</a>
+  return <ul className={submenu ? undefined : "xz-sidenav-list"}>
+    {headings.map((heading) => <li key={heading.id}>
+      <a href={`#${heading.id}`}>{heading.title}</a>
       {heading.children.length > 0 && <TableOfContents headings={heading.children} submenu />}
     </li>)}
   </ul>;
@@ -59,63 +56,85 @@ function TableOfContents({ headings, submenu = false }: { headings: Heading[]; s
 
 function ArticleContent({ page, t, children }: { page: Page; t: Translate; assets: Assets; children?: ReactNode }) {
   const headings = page.headings;
+  const hasToc = !page.no_sidenav && headings.length > 0;
+  const isHome = page.source === "index.html";
+  const english = page.lang === "en";
+  const collapseLabel = english ? "Collapse table of contents" : "收起目录";
+  const expandLabel = english ? "Expand table of contents" : "展开目录";
   const cover = imageUrl(page.head_image);
   const lists = [["references", page.references], ["links", page.links], ["logs", page.logs]] as const;
-  return <div className="xz-content container-md"><div className="row">
-    <div className={`xz-content-main col-md-${page.no_sidenav ? 12 : 9}`}>
-      {cover && page.head_image_shown && <figure><img className="figure-image" src={cover} alt={page.title}
-        width={page.head_image_width} height={page.head_image_height} decoding="async" loading="lazy"
-        style={{ aspectRatio: `${page.head_image_width}/${page.head_image_height}` }} /></figure>}
-      {children ? <article>{children}</article> : <article dangerouslySetInnerHTML={{ __html: page.html }} />}
-      {lists.some(([, entries]) => entries?.length) && <div className="xz-infobox-bottom">
-        {lists.map(([kind, entries]) => entries?.length ? <div key={kind} className={`xz-info-${kind}`}>
-          <div className={`xz-info-${kind}-head`}>{t(`content-${kind === "logs" ? "history" : kind}`)}</div>
-          <ul>{entries.map((entry, index) => typeof entry === "string" ? <li key={index}>{entry}</li> :
-            <li key={index}><a href={entry[0]} target={/^https?:/.test(entry[0]) ? "_blank" : undefined}>{entry[1]}</a></li>)}</ul>
-        </div> : null)}
-      </div>}
-      {/* {page.environment !== "development" && !page.no_comment && <div className="xz-content-comment d-print-none">
-        <div className="alert alert-info text-center" dangerouslySetInnerHTML={{ __html: t("content-comment-info") }} />
-        <div data-giscus="" data-repo="Xzonn/xzonn.github.io" data-repo-id="MDEwOlJlcG9zaXRvcnkxOTA2ODQ0MzU="
-          data-category="General" data-category-id="DIC_kwDOC12dE84CaEKw" data-mapping="specific"
-          data-term={page.title_zh ?? page.title ?? t("site-name")} data-strict="1" data-reactions-enabled="1" data-emit-metadata="0"
-          data-input-position="top" data-theme={`${site.url}${assets["assets/css/giscus.scss"]}`} data-lang={page.lang === "en" ? "en" : "zh-CN"}
-          data-loading="lazy" />
-      </div>} */}
-    </div>
-    {!page.no_sidenav && <aside className="xz-sidenav col-md-3 d-print-none d-none d-md-block" id="xz-sidenav">
-      {headings.length > 0 && <TableOfContents headings={headings} />}
-    </aside>}
-  </div></div>;
+  return <>
+    <ArticleHeading page={page} t={t} />
+    <main className="xz-content"><div className={`xz-layout${hasToc ? " xz-layout-toc" : ""}`}>
+      <div className={`xz-content-main ${isHome ? "xz-content-home" : "xz-card-surface"}`}>
+        {cover && page.head_image_shown && <figure className="xz-cover"><img className="figure-image" src={cover} alt={page.title}
+          width={page.head_image_width} height={page.head_image_height} decoding="async" loading="lazy"
+          style={{ aspectRatio: `${page.head_image_width}/${page.head_image_height}` }} /></figure>}
+        {hasToc && <details className="xz-toc-mobile">
+          <summary><BookOpen aria-hidden="true" /><span>{english ? "Table of Contents" : "目录"}</span></summary>
+          <TableOfContents headings={headings} />
+        </details>}
+        {children ? <article>{children}</article> : <article dangerouslySetInnerHTML={{ __html: page.html }} />}
+        {(page.footnotes.length > 0 || lists.some(([, entries]) => entries?.length)) && <div className="xz-infobox-bottom">
+          {page.footnotes.length > 0 && <div className="xz-info-footnotes">
+            <div className="xz-info-footnotes-head">{t("content-footnotes")}</div>
+            <ol>{page.footnotes.map((note, index) => <li key={index} id={`footnote-${index + 1}`}>
+              <span className="xz-footnote-body" dangerouslySetInnerHTML={{ __html: note }} />{" "}
+              <a className="xz-footnote-back" href={`#footnote-ref-${index + 1}`}
+                aria-label={english ? `Back to footnote ${index + 1}` : `返回正文第 ${index + 1} 条脚注`}>↩</a>
+            </li>)}</ol>
+          </div>}
+          {lists.map(([kind, entries]) => entries?.length ? <div key={kind} className={`xz-info-${kind}`}>
+            <div className={`xz-info-${kind}-head`}>{t(`content-${kind === "logs" ? "history" : kind}`)}</div>
+            <ul>{entries.map((entry, index) => typeof entry === "string" ? <li key={index}>{entry}</li> :
+              <li key={index}><a href={entry[0]} target={/^https?:/.test(entry[0]) ? "_blank" : undefined}>{entry[1]}</a></li>)}</ul>
+          </div> : null)}
+        </div>}
+      </div>
+      {hasToc && <>
+        <aside className="xz-sidenav" id="xz-sidenav"><div className="xz-sidenav-card">
+          <div className="xz-sidenav-title">
+            <span className="xz-sidenav-heading"><BookOpen aria-hidden="true" /><span>{english ? "On this page" : "目录"}</span></span>
+            <button type="button" className="xz-toc-collapse" title={collapseLabel} aria-label={collapseLabel}>
+              <PanelRightClose aria-hidden="true" />
+            </button>
+          </div>
+          <TableOfContents headings={headings} />
+        </div></aside>
+        <button type="button" className="xz-toc-expand" title={expandLabel} aria-label={expandLabel}>
+          <PanelRightOpen aria-hidden="true" />
+        </button>
+      </>}
+    </div></main>
+  </>;
 }
 
 function Footer({ page, t }: { page: Page; t: Translate }) {
   const links = [["/posts/About.html", "about-site"], ["/xzonn.html", "about-me"], ["/feed.xml", "feed"],
     ["https://github.com/Xzonn/Xzonn.github.io/", "source-codes"]];
   return <>
-    <div className="xz-footer-navtop d-print-none">
-      <a className="xz-navtop" href="#"><i className="bi bi-caret-up-fill" /></a>
-      <a className="xz-navbottom" href="#xz-footer"><i className="bi bi-caret-down-fill" /></a>
-    </div>
-    <footer id="xz-footer" className="xz-footer"><div className="container">
-      {page.license && <>
-        <ul className="xz-footer-icons d-none d-sm-block"><li className="xz-footer-copyright-icon">
-          <a href={`https://creativecommons.org/licenses/${page.license}/4.0/`}>
-            <img src={`${site.static_cdn}/assets/images/${page.license}.svg`} alt={t(`footer-license-${page.license}`)} width="88" height="31" />
-          </a>
-        </li></ul>
+    <button type="button" className="xz-back-to-top" aria-label={page.lang === "en" ? "Back to top" : "回到顶部"}>
+      <ArrowUp aria-hidden="true" />
+    </button>
+    <footer id="xz-footer" className="xz-footer"><div className="xz-footer-inner">
+      {page.license && <div className="xz-footer-license">
+        <a href={`https://creativecommons.org/licenses/${page.license}/4.0/`}>
+          <img src={`${site.static_cdn}/assets/images/${page.license}.svg`} alt={t(`footer-license-${page.license}`)} width="88" height="31" />
+        </a>
         <p dangerouslySetInnerHTML={{ __html: t(`footer-license-${page.license}-info`) }} />
-      </>}
+      </div>}
       <ul className="xz-footer-links">
         <li>© 2017 - {new Date().getFullYear()} {t("from-site-name")}</li>{" "}
-        {page.environment === "production" && ["generated-by", "deployed-by"].map((key) =><Fragment key={key}>
+        {page.environment === "production" && ["generated-by", "deployed-by"].map((key) => <Fragment key={key}>
           <li dangerouslySetInnerHTML={{ __html: t(`footer-${key}`) }} />{" "}</Fragment>)}
         {links.map(([url, key]) => <Fragment key={url}><li><a href={url}>{t(`footer-${key}`)}</a></li>{" "}</Fragment>)}
       </ul>
     </div></footer>
-    <div className="xz-modal modal fade" tabIndex={-1} style={{ display: "none" }}><div className="modal-dialog modal-dialog-centered">
-      <div className="modal-content"><div className="xz-modal-content modal-body" /></div>
-    </div><button type="button" className="xz-modal-close" data-bs-dismiss="modal" aria-label={t("modal-close")}><i /></button></div>
+    <dialog className="xz-modal">
+      <div className="xz-modal-backdrop" />
+      <div className="xz-modal-content" />
+      <button type="button" className="xz-modal-close" aria-label={t("modal-close")}><X aria-hidden="true" /></button>
+    </dialog>
   </>;
 }
 
@@ -126,7 +145,6 @@ export function PageBody({ page, translations, assets, children }: { page: Page;
     : (page.i18n_en ?? page.url.replace("/posts/", "/posts/en/")) : undefined;
   return <>
     <Navigation page={page} alternate={alternate} t={t} />
-    <ArticleHeading page={page} t={t} />
     <ArticleContent page={page} t={t} assets={assets}>{children}</ArticleContent>
     <Footer page={page} t={t} />
   </>;
@@ -140,8 +158,9 @@ export function Layout({ page, translations, navigation, children }: { page: Pag
     : (page.i18n_en ?? page.url.replace("/posts/", "/posts/en/")) : undefined;
   const styles = (names?: string) => names?.split(/\s+/).map((name) => <link key={name} rel="stylesheet" href={assets[`assets/css/${name}.scss`]} />);
   const settings = `window.scriptDomain = ${JSON.stringify(site.url)};
+try { if (JSON.parse(localStorage.getItem("xz-local-storage") || "{}")["toc-collapsed"]) document.documentElement.dataset.tocCollapsed = "true"; } catch {}
 const theme = window.matchMedia("(prefers-color-scheme: dark)");
-const updateTheme = () => document.documentElement.dataset.bsTheme = theme.matches ? "dark" : "light";
+const updateTheme = () => document.documentElement.dataset.theme = theme.matches ? "dark" : "light";
 theme.addEventListener("change", updateTheme);
 updateTheme();`;
   return <html lang={page.lang}>
@@ -149,7 +168,7 @@ updateTheme();`;
       <meta charSet="utf-8" /><meta name="author" content={site.author} /><meta name="generator" content="Eleventy" />
       <meta name="description" content={`${page.title} - ${t("from-site-name")}`} />
       <meta name="keywords" content={[site.author, ...page.tags].join(",")} />
-      <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <meta name="referrer" content="same-origin" />
       <link rel="alternate" type="application/atom+xml" title={translations["zh-cn"]["site-name"]} href={`${site.url}/feed.xml`} />
       {alternate && <link rel="alternate" hrefLang={page.lang === "en" ? "zh-CN" : "en"} href={alternate} />}

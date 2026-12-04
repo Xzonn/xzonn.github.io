@@ -132,12 +132,15 @@ export function startRouter(initializePage: (signal: AbortSignal) => void) {
     }, [data, navigate]);
     useEffect(() => {
       window.dispatchEvent(new Event("site:location"));
+      if (location.hash && typeof router.state.restoreScrollPosition !== "number") {
+        document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+      }
       const url = location.pathname + location.search;
       if (url !== previousUrl.current && data.page.environment === "production") {
         (window._hmt ??= []).push(["_trackPageview", url]);
       }
       previousUrl.current = url;
-    }, [location.key, location.pathname, location.search, data.page.environment]);
+    }, [location.key, location.hash, location.pathname, location.search, data.page.environment]);
     const view = ["posts.html", "_en/posts.html", "search.html", "_en/search.html"].includes(data.page.source)
       ? <PageView {...data} tag={decodeURIComponent(location.hash.slice(1))} /> : undefined;
     return <>

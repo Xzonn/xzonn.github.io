@@ -39,7 +39,10 @@ function renderEndpoint(endpoint: Endpoint, { pages, posts, translations }: Site
       copyright: `© ${site.author}`, language: "zh-cn", feedLinks: { atom: link }, author: { name: site.author } });
     for (const page of chinese.slice(0, 10)) {
       const url = `${site.url}${page.url}`;
-      feed.addItem({ title: page.title!, id: url, link: url, content: page.html,
+      const footnotes = page.footnotes.length ? `<section><hr/><h2>${translations[page.lang]["content-footnotes"]}</h2><ol>${
+        page.footnotes.map((note, index) => `<li id="footnote-${index + 1}">${note} <a href="#footnote-ref-${index + 1}">↩</a></li>`).join("")
+      }</ol></section>` : "";
+      feed.addItem({ title: page.title!, id: url, link: url, content: `${page.html}${footnotes}`,
         date: new Date(timestamp(page.last_modified_at ?? page.date!)), published: new Date(timestamp(page.date!)),
         category: page.tags.map((name) => ({ name, term: name })) });
     }

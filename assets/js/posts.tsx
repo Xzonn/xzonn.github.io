@@ -54,8 +54,8 @@ function HomePosts({ initialPosts, navigate, onReady }: { initialPosts: Post[]; 
 
   function pageLink(number: number, label: string | number, disabled = false) {
     const active = number === page;
-    return <li key={label} className={`page-item${active && label === number ? " active" : ""}${disabled ? " disabled" : ""}`}>
-      <a className="page-link" href={number > 1 ? `?page=${number}` : "/"} onClick={(event) => {
+    return <li key={label} className={`xz-page-item${active && label === number ? " active" : ""}${disabled ? " disabled" : ""}`}>
+      <a className="xz-page-link" href={number > 1 ? `?page=${number}` : "/"} onClick={(event) => {
         event.preventDefault();
         if (!disabled) changePage(number);
       }}>{label}</a>
@@ -63,44 +63,48 @@ function HomePosts({ initialPosts, navigate, onReady }: { initialPosts: Post[]; 
   }
 
   return <>
-    <a href="/" className="page-list-refresh" onClick={(event) => { event.preventDefault(); void refresh("reload").then(setPosts); }}>清除缓存</a>
-    <h2 className="page-block-heading">文章一览</h2>
-    <div className="btn-group">{(["update", "create"] as const).map((value) => <Fragment key={value}>
-      <input type="radio" className="btn-check" name="post-block-radio" id={`post-block-radio-${value}`} autoComplete="off"
-        value={value} checked={sort === value} onChange={() => { setSort(value); window.xzLocalStorage.set("post-block-radio", value); }} />
-      <label className="btn btn-outline-primary" htmlFor={`post-block-radio-${value}`}>按{value === "update" ? "更新时间" : "创建时间"}排序</label>
-    </Fragment>)}</div>
+    <div className="xz-posts-toolbar">
+      <h2 className="page-block-heading">文章一览</h2>
+      <div className="xz-posts-actions">
+        <div className="xz-segmented">{(["update", "create"] as const).map((value) => <Fragment key={value}>
+          <input type="radio" name="post-block-radio" id={`post-block-radio-${value}`} autoComplete="off"
+            value={value} checked={sort === value} onChange={() => { setSort(value); window.xzLocalStorage.set("post-block-radio", value); }} />
+          <label htmlFor={`post-block-radio-${value}`}>按{value === "update" ? "更新时间" : "创建时间"}</label>
+        </Fragment>)}</div>
+        <a href="/" className="page-list-refresh" onClick={(event) => { event.preventDefault(); void refresh("reload").then(setPosts); }}>刷新列表</a>
+      </div>
+    </div>
     <div className="post-block-list">{ordered.slice((page - 1) * pageSize, page * pageSize).map((post) => {
       const href = wechat && post.wechat_link ? post.wechat_link : post.link;
       return <div className={`post-block${post.head_image ? " post-block-with-image" : ""}`} key={post.link}>
         <div className="post-block-header">
           <h3 className="post-title"><a href={href} title={post.title}>{post.title}</a></h3>
-          <ul className="post-time"><li className="post-create">{post.date}</li><li className="post-update">{post.update}</li></ul>
+          <ul className="post-time"><li className="post-create">{post.date}</li>{post.update && <li className="post-update">{post.update}</li>}</ul>
           {post.tags.length > 0 && <ul className="post-tags">{post.tags.map((tag) =>
             <li className="post-tag" key={tag}><a href={`/posts/#${encodeURIComponent(tag)}`}>{tag}</a></li>)}</ul>}
         </div>
         {post.head_image && <div className="post-block-image"><a className="post-image-link" href={href} title={post.title}>
-          <img className="post-image" src={post.head_image} alt={post.title} />
+          <img className="post-image" src={post.head_image} alt={post.title} loading="lazy" />
         </a></div>}
         <div className="post-block-summary"><p className="post-summary" dangerouslySetInnerHTML={{ __html: post.info }} /></div>
       </div>;
     })}</div>
-    <div className="page-count text-center">本站共有 <span className="post-total">{posts.length}</span> 篇文章，共 <span className="page-total">{total}</span> 页。</div>
-    <div className="row justify-content-sm-center">
-      <div className="xz-pagination-list col-sm-7"><ul className="pagination">
+    <div className="page-count">本站共有 <span className="post-total">{posts.length}</span> 篇文章，共 <span className="page-total">{total}</span> 页。</div>
+    <div className="xz-pagination-bar">
+      <ul className="xz-pagination">
         {pageLink(page - 1, "«", page === 1)}
         {pageNumbers.flatMap((number, index) => [
           ...(index > 0 && number - pageNumbers[index - 1] > 1
-            ? [<li key={`gap-${number}`} className="page-item disabled"><span className="page-link">…</span></li>] : []),
+            ? [<li key={`gap-${number}`} className="xz-page-item disabled"><span className="xz-page-link">…</span></li>] : []),
           pageLink(number, number),
         ])}
         {pageLink(page + 1, "»", page === total)}
-      </ul></div>
-      <form className="xz-pagination-form col-sm-3" onSubmit={submit}><div className="input-group">
-        <span className="input-group-text">页码：</span>
-        <input name="page" className="xz-pagination-input form-control" placeholder="请输入页码" value={jump} onChange={(event) => setJump(event.target.value)} />
-        <button className="btn btn-primary">前往</button>
-      </div></form>
+      </ul>
+      <form className="xz-pagination-form" onSubmit={submit}>
+        <label htmlFor="xz-page-jump">页码</label>
+        <input id="xz-page-jump" name="page" value={jump} onChange={(event) => setJump(event.target.value)} />
+        <button type="submit">前往</button>
+      </form>
     </div>
   </>;
 }

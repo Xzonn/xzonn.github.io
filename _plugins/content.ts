@@ -61,6 +61,7 @@ export type Page = FrontMatter & {
   html: string;
   environment: string;
   headings: Heading[];
+  footnotes: string[];
   date?: string;
   last_modified_at?: string;
 };
@@ -88,7 +89,7 @@ function readSource(source: string) {
   const tags = typeof data.tags === "string" ? data.tags.split(/\s+/) : (data.tags ?? []);
   const page: Page = {
     license: "by-nc-sa", head_image_width: 1280, head_image_height: 720, head_image_shown: true,
-    ...data, date, tags, lang, source, url, outputPath, isPost, html: "", environment, headings: [],
+    ...data, date, tags, lang, source, url, outputPath, isPost, html: "", environment, headings: [], footnotes: [],
   };
   return { page, body: file.content };
 }
@@ -136,6 +137,13 @@ export async function loadContent() {
     page.html = page.source.endsWith(".md") ? renderMarkdown(html, page.math ?? false) : html;
     const $ = load(page.html, {}, false);
     $("img[src]").attr("src", (_index, src) => imageUrl(src)!);
+    $("span.footnote").each((index, element) => {
+      const number = index + 1;
+      page.footnotes.push($(element).html() ?? "");
+      $(element).replaceWith(
+        `<a class="footnote-icon" id="footnote-ref-${number}" href="#footnote-${number}">${number}</a>`,
+      );
+    });
     page.html = $.html();
     const parents: Heading[] = [];
     $("h1[id], h2[id], h3[id], h4[id]").not(".no_toc").each((_index, element) => {

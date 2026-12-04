@@ -1,0 +1,14 @@
+$font-sans-latin: "Open Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans";
+$font-sans-chinese: "Source Han Sans CN", "Source Han Sans SC", "Source Han Sans", "Noto Sans CJK SC", "Hiragino Sans GB", "PingFang SC", "Microsoft YaHei";
+$font-sans: $font-sans-latin, $font-sans-chinese, sans-serif;
+
+$font-serif-latin: STIX-Web, "Noto Serif", "Times New Roman";
+$font-serif-chinese: "Source Han Serif CN", "Source Han Serif SC", "Source Han Serif", Simsun, serif;
+$font-serif: $font-serif-latin, $font-serif-chinese, sans-serif;
+
+$font-mono-latin: "Source Code Pro", Consolas, "Liberation Mono", "Courier New";
+$font-mono: $font-mono-latin, $font-sans-chinese, monospace;
+
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1200px;
