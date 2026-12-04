@@ -1159,16 +1159,18 @@ article figure {
 }
 
 /* 外部链接图标 */
+a[target="_blank"] {
+  word-break: break-all;
+}
+
 a[target="_blank"]::after {
-  content: "";
-  display: inline-block;
-  width: 11px;
-  height: 11px;
-  margin: 0 2px 0 4px;
+  content: "\2060";
+  display: inline;
+  padding-inline-start: 17px;
   vertical-align: -1px;
   background-color: currentColor;
   opacity: 0.65;
-  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3H3v10h10v-3"/><path d="M9 2h5v5"/><path d="M14 2L7 9"/></svg>') center / contain no-repeat;
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3H3v10h10v-3"/><path d="M9 2h5v5"/><path d="M14 2L7 9"/></svg>') 4px center / 11px 11px no-repeat;
 }
 
 .plainlinks a::after,
