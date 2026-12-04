@@ -2155,11 +2155,11 @@ ol.square {
     text-align: left;
     white-space: nowrap;
 
-    &.xz-col-tags { width: 13rem; }
+    &.xz-col-tags { width: 18rem; }
     &.xz-col-date, &.xz-col-last_modified_at { width: 10.5rem; }
 
     @media (max-width: ($bp-lg - 1px)) {
-      &.xz-col-tags { width: 10rem; }
+      &.xz-col-tags { width: 14rem; }
     }
   }
 

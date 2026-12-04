@@ -8,7 +8,7 @@ links:
   - 游戏官网
 - - https://github.com/Xzonn/ParanormasightChsLocalization
   - 汉化相关代码
-tags: Switch Windows 汉化笔记
+tags: AVG Switch Windows 汉化笔记 灵视异闻
 title: 《灵异视界 FILE23 本所七大不可思议》汉化笔记
 ---
 <div class="alert alert-success" markdown="1" style="text-align: center; font-size: 150%;">

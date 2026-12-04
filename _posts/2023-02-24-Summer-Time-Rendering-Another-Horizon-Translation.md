@@ -8,7 +8,7 @@ links:
   - 游戏官网
 - - https://github.com/Xzonn/STRAHChsLocalization
   - 汉化相关代码
-tags: Switch 汉化笔记
+tags: AVG Switch 汉化笔记
 title: 《夏日重现 Another Horizon》文本汉化笔记
 ---
 <div class="alert alert-success" markdown="1" style="text-align: center; font-size: 150%;">
