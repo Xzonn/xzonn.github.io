@@ -6,7 +6,6 @@ type StorageValue = string | number | boolean;
 declare global {
   interface Window {
     _hmt?: ["_trackPageview", string][];
-    Han: (element: HTMLElement) => { render(): void };
     MathJax?: {
       Hub: { Config(options: object): void; Queue(...steps: unknown[]): void; getAllJax(): { Remove(): void }[] };
       Ajax: { config: { path: Record<string, string> } };

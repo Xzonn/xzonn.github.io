@@ -2,6 +2,7 @@ import { useEffect, useMemo } from "react";
 import { ArrowDownNarrowWide, ArrowDownWideNarrow, ArrowUpDown } from "lucide-react";
 import { columnFilteringFeature, createFilteredRowModel, createSortedRowModel, rowSortingFeature,
   sortFn_alphanumeric, tableFeatures, useTable, type ColumnDef } from "@tanstack/react-table";
+import { renderTypography } from "@xzonn/han-css";
 import type { Article, PageData } from "../_plugins/page.ts";
 import { search } from "../_plugins/page.ts";
 
@@ -40,7 +41,7 @@ function ArticleList({ page, posts, tag }: Pick<PageData, "page" | "posts"> & { 
     state: { columnFilters: tag ? [{ id: "tags", value: tag }] : [] },
   });
   useEffect(() => {
-    window.Han(document.querySelector<HTMLElement>("article")!).render();
+    renderTypography(document.querySelector<HTMLElement>("article")!);
     window.windowScroll();
   });
   return <>

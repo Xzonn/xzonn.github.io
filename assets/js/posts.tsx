@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useState, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
+import { renderTypography } from "@xzonn/han-css";
 
 type Post = { title: string; link: string; date: string; update: string; head_image: string | null;
   info: string; wechat_link: string | null; tags: string[] };
@@ -34,7 +35,7 @@ function HomePosts({ initialPosts, navigate, onReady }: { initialPosts: Post[]; 
   const ordered = useMemo(() => posts.toSorted((a, b) => sort === "update"
     ? b.update.localeCompare(a.update) || b.date.localeCompare(a.date)
     : b.date.localeCompare(a.date) || b.update.localeCompare(a.update)), [posts, sort]);
-  useEffect(() => { window.Han(document.getElementById("home-posts")!).render(); }, [ordered, page, pageSize]);
+  useEffect(() => { renderTypography(document.getElementById("home-posts")!); }, [ordered, page, pageSize]);
   const pageNumbers = Array.from({ length: total }, (_, index) => index + 1)
     .filter((number) => number === 1 || number === total || Math.abs(number - page) <= 2);
   const wechat = /MicroMessenger/.test(navigator.userAgent);

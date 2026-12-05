@@ -1,6 +1,7 @@
 import { liteClient } from "algoliasearch/lite";
 import instantsearch from "instantsearch.js";
 import { configure, hits, pagination, poweredBy, searchBox } from "instantsearch.js/es/widgets";
+import { renderTypography } from "@xzonn/han-css";
 
 type SearchRecord = { url: string; external_url?: string; anchor?: string; lang?: string; title: string;
   headings?: string[]; tags?: string[]; content: string };
@@ -52,7 +53,7 @@ export function initialize(signal: AbortSignal) {
   ]);
   signal.addEventListener("abort", () => { clearTimeout(timeout); search.dispose(); }, { once: true });
   search.on("render", () => {
-    window.Han(document.body).render();
+    renderTypography(document.body);
     window.windowScroll();
   });
   search.start();

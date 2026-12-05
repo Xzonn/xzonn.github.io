@@ -186,7 +186,6 @@ updateTheme();`;
     </head>
     <body lang={page.lang} className={page.class}>
       <div id="site-page" style={{ display: "contents" }}><PageBody page={page} translations={translations} assets={assets}>{children}</PageBody></div>
-      <script src={assets["assets/js/han.min.js"]} />
       <script id="site-navigation" type="application/json" dangerouslySetInnerHTML={{ __html: JSON.stringify(navigation).replaceAll("<", "\\u003c") }} />
     </body>
   </html>;

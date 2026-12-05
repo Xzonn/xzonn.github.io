@@ -5,7 +5,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default defineConfig(
-  globalIgnores(["_site/**", "Debug/**", "assets/js/han.min.js"]),
+  globalIgnores(["_site/**", "Debug/**"]),
   {
     files: ["**/*.{js,mjs,ts,tsx}"],
     extends: [js.configs.recommended],

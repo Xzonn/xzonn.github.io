@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider, ScrollRestoration, useLoaderData, useLocation, useNavigate } from "react-router";
+import { renderTypography } from "@xzonn/han-css";
 import { PageBody } from "../../_layouts/default.tsx";
 import { PageView } from "../../_layouts/page.tsx";
 import type { NavigationData, PageData } from "../../_plugins/page.ts";
@@ -15,7 +16,7 @@ let mathLoaded: Promise<void>;
 
 async function renderMath(data: PageData, signal: AbortSignal) {
   if (!data.page.math) {
-    window.Han(document.body).render();
+    renderTypography(document.body);
     window.mathjaxRendered = true;
     return;
   }
@@ -48,7 +49,7 @@ async function renderMath(data: PageData, signal: AbortSignal) {
         const notice = element.querySelector(".xz-info-math");
         const text = notice?.querySelector("p");
         if (text) text.textContent = data.translations[data.page.lang]["mathjax-render-finished"];
-        window.Han(document.body).render();
+        renderTypography(document.body);
         window.mathjaxRendered = true;
       }
       resolve();

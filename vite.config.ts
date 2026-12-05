@@ -1,15 +1,10 @@
 import { defineConfig } from "vite";
-import { readFileSync, renameSync } from "node:fs";
+import { renameSync } from "node:fs";
 
 export default defineConfig({
   publicDir: false,
   plugins: [{
     name: "assets",
-    buildStart() {
-      this.addWatchFile("assets/js/han.min.js");
-      this.emitFile({ type: "asset", name: "han.min.js", originalFileName: "assets/js/han.min.js",
-        source: readFileSync("assets/js/han.min.js") });
-    },
     writeBundle() {
       renameSync("_site/assets/manifest.json", "_data/siteAssets.json");
     },

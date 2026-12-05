@@ -1,3 +1,5 @@
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true
+minimumReleaseAgeExclude:
+  - '@xzonn/han-css@3.3.0'
