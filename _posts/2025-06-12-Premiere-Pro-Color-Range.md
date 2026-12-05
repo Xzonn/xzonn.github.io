@@ -1,9 +1,13 @@
 ---
 date: 2025-06-12 21:02
-info: 没研究出来如何让Premiere Pro导出Full色彩范围的视频。
-last_modified_at: 2025-06-12 22:21
-tags: 杂记
-title: Premiere Pro中的颜色范围（Color Range）的失败记录
+head_image: dec6c48c159aa5959d4608692035020e.webp
+head_image_height: 360
+head_image_shown: false
+head_image_width: 640
+info: 研究出来了。
+last_modified_at: 2026-12-05 19:52
+tags: 技术指南
+title: 让Premiere Pro导出Full色彩范围的视频的研究记录
 ---
 最近我做视频一直在用Premiere Pro + Voukoder Pro的组合，一直没发现问题，直到我今天做了一个白色背景、黑色文字的视频导出后，才发现视频有很严重的偏色。右键打开视频一看，色彩范围是Limited而不是Full，这就导致了视频的色彩范围被压缩，白色（255）变成了灰色（235），黑色（0）变成了灰色（16）。于是，我就开始寻找解决方法。
 
@@ -48,3 +52,13 @@ title: Premiere Pro中的颜色范围（Color Range）的失败记录
 ## 结语
 
 目前看来，Premiere Pro导出的视频色彩范围只能是“Limited”，如果需要“Full”色彩范围的视频，可能需要使用其他工具或编码器。Voukoder Pro虽然提供了更多的自定义选项，但受限于Premiere Pro提供的视频流，它在处理色彩范围时似乎并没有提供足够的灵活性。
+
+## 2026-12-05更新
+
+一年多过去了，有了Codex的帮助，总算能搞清楚了。Premiere的SDK本身提供了FullRange的YUV像素格式，也提供了RGB格式。因此我开始让Codex自己写插件测试：
+
+第一次，Codex的插件请求了Rec.709的FullRange和Limited YUV 4:2:0画面，再把数据交给FFmpeg。用同一张包含纯黑、纯白、灰阶和三原色的测试图导出，结果两份视频的范围标记分别是Full和Limited，但是解码后的第一帧YUV数据完全相同，全部180帧的亮度都在16～235之间。Full文件里的数据和标记就这样出现了不一致。
+
+于是第二次，它改成向Premiere请求8位BGRA画面，取得RGB数据后，再由FFmpeg明确转换为所选范围的Rec.709 YUV。这样再次导出，Full的亮度范围变成了0～255，Limited则是16～235，解码成RGB后，两份视频都能恢复正常的黑色和白色。
+
+不过我目前已经不用Voukoder了（因为它开始收费了），所以这个插件能不能导出Full色彩格式的视频我还是无法确定，但也没必要确定了——有需求直接让Codex解决不就完了，为啥还要用这个付费的插件？
