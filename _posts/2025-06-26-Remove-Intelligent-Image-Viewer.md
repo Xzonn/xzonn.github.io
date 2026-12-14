@@ -5,16 +5,23 @@ head_image_height: 567
 head_image_shown: false
 head_image_width: 1008
 info: 删注册表。
-last_modified_at: 2025-07-08 19:44
+last_modified_at: 2026-12-14 23:19
 logs: 
   - 2025-07-07：添加一个卸载脚本。
+  - 2026-12-14：添加屏蔽Ｂ○网盘“智能播放器”和Ｑ○网盘文件关联的脚本。
 no_comment: true
 no_sidenav: true
 tags: 技术指南
-title: 删除某网盘附带的“智能看图”
+title: 删除某些网盘附带的“智能看图”等工具的文件关联
 ---
 <div class="alert alert-success" markdown="1" style="text-align: center; font-size: 150%;">
-**[下载卸载脚本]({{ "assets/attachments/uninstall-image-viewer.bat" | relative_url }})**（请用管理员权限运行）
+**[下载Ｂ○网盘“智能看图”卸载脚本]({{ "assets/attachments/uninstall-image-viewer.bat" | relative_url }})**
+
+**[下载Ｂ○网盘“智能播放器”屏蔽脚本]({{ "assets/attachments/hide-netdisk-player.bat" | relative_url }})**
+
+**[下载Ｑ○网盘文件关联屏蔽脚本]({{ "assets/attachments/hide-quark-player.bat" | relative_url }})**
+
+（请用管理员权限运行）
 </div>
 
 某网盘更新到7.58版本之后附带了一个“智能看图”软件，关联了一堆常见图片格式。这个软件的名字前面加了个空格，所以在默认程序列表里很靠前。目前该网盘里没有删除这个功能的设置，所以需要手动编辑一下注册表，先按 <kbd>Ctrl</kbd> + <kbd>R</kbd> 打开“运行”窗口，输入`regedit`并回车，打开注册表编辑器，然后删除以下项目：
@@ -35,81 +42,27 @@ HKEY_CURRENT_USER\Software\RegisteredApplications\BaiduNetdiskImageViewer
 
 （2025-07-07更新）：最近这个网页访问量挺多，看来是有许多人被这个软件烦到了。这里提供一个批量删除的脚本，直接复制到记事本中，另存为`remove_image_viewer.bat`（注意，请确保保存时的编码是“ANSI”或“GBK”“GB2312”），然后双击运行即可：
 
-```batch
-@echo off
+<div class="alert alert-success" markdown="1" style="text-align: center; font-size: 150%;">
+**[下载Ｂ○网盘“智能看图”卸载脚本]({{ "assets/attachments/uninstall-image-viewer.bat" | relative_url }})**（请用管理员权限运行）
+</div>
 
-echo ==========================================
-echo ○○网盘“智能看图”功能卸载脚本
-echo ==========================================
-echo.
-echo 此脚本将删除○○网盘捆绑的“智能看图”软件
-echo 请确保以管理员身份运行此脚本
-echo.
-pause
+（2026-12-14更新）：这个网盘不知道是不是又缺PV/UV了，绑了个“智能播放器”，这似乎是核心功能，直接卸掉好像还会出错，所以只能眼不见心不烦，把它们从“打开方式”里去掉不就好了嘛！Codex，启动！
 
-echo 正在删除注册表项...
-echo.
+在注册表的以下两个位置分别新建一个名为`NoOpenWith`的字符串值，数值数据留空：
 
-:: 删除注册表项1：HKEY_CLASSES_ROOT\BaiduNetdiskImageViewerAssociations
-echo [1/3] 删除 HKEY_CLASSES_ROOT\BaiduNetdiskImageViewerAssociations
-reg delete "HKEY_CLASSES_ROOT\BaiduNetdiskImageViewerAssociations" /f >nul 2>&1
-if %errorlevel% equ 0 (
-    echo     ? 删除成功
-) else (
-    echo     ? 删除失败或项目不存在
-)
-
-:: 删除注册表项2：HKEY_CURRENT_USER\Software\Baidu\BaiduNetdiskImageViewer
-echo [2/3] 删除 HKEY_CURRENT_USER\Software\Baidu\BaiduNetdiskImageViewer
-reg delete "HKEY_CURRENT_USER\Software\Baidu\BaiduNetdiskImageViewer" /f >nul 2>&1
-if %errorlevel% equ 0 (
-    echo     ? 删除成功
-) else (
-    echo     ? 删除失败或项目不存在
-)
-
-:: 删除注册表项3：HKEY_CURRENT_USER\Software\RegisteredApplications\BaiduNetdiskImageViewer
-echo [3/3] 删除 HKEY_CURRENT_USER\Software\RegisteredApplications 中的 BaiduNetdiskImageViewer
-reg delete "HKEY_CURRENT_USER\Software\RegisteredApplications" /v "BaiduNetdiskImageViewer" /f >nul 2>&1
-if %errorlevel% equ 0 (
-    echo     ? 删除成功
-) else (
-    echo     ? 删除失败或项目不存在
-)
-
-echo.
-echo 正在删除程序文件...
-
-:: 删除程序目录
-set "imageviewer_path=%APPDATA%\baidu\BaiduNetdisk\module\ImageViewer"
-if exist "%imageviewer_path%" (
-    echo 找到程序目录: %imageviewer_path%
-    echo 正在删除程序文件...
-    rmdir /s /q "%imageviewer_path%" >nul 2>&1
-    if %errorlevel% equ 0 (
-        echo     ? 程序文件删除成功
-    ) else (
-        echo     ? 程序文件删除失败，可能文件正在使用中
-        echo     请手动删除: %imageviewer_path%
-    )
-) else (
-    echo     程序目录不存在或已被删除
-)
-
-echo.
-echo ==========================================
-echo 卸载完成！
-echo ==========================================
-echo.
-echo 建议重启计算机以确保所有更改生效
-echo 如果问题仍然存在，
-echo 请检查以下路径是否还有残留文件：
-echo %APPDATA%\baidu\BaiduNetdisk\module\ImageViewer
-echo.
-echo 按任意键退出...
-pause >nul
+```
+HKEY_CURRENT_USER\Software\Classes\Applications\BaiduNetdiskPlayer.open
+HKEY_CURRENT_USER\Software\Classes\BaiduNetdiskPlayerAssociations
 ```
 
+不过，这个智能播放器还给每种文件格式都单独添加了一项，这种就要手动写个脚本批量清除掉。脚本同样放到下面了。
+
+还有它的好朋友Ｑ○网盘，翻了一下注册表，音频、图片、网页、电子书、压缩包，甚至连Markdown文件都关联了。Codex，启动，把Ｑ○网盘在当前用户和系统里登记的文件关联全部清除！
+
 <div class="alert alert-success" markdown="1" style="text-align: center; font-size: 150%;">
-**[下载卸载脚本]({{ "assets/attachments/uninstall-image-viewer.bat" | relative_url }})**（请用管理员权限运行）
+**[下载Ｂ○网盘“智能播放器”屏蔽脚本]({{ "assets/attachments/hide-netdisk-player.bat" | relative_url }})**
+
+**[下载Ｑ○网盘文件关联屏蔽脚本]({{ "assets/attachments/hide-quark-player.bat" | relative_url }})**
 </div>
+
+右键点击下载的脚本，选择“以管理员身份运行”，然后确认即可。
