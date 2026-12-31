@@ -1,35 +1,35 @@
-/* 颜色体系与设计令牌 */
+/* 颜色体系与设计令牌（2027：碧波青 + 绯珊瑚） */
 @mixin dark-tokens {
   color-scheme: dark;
-  --xz-canvas: #0d131f;
-  --xz-surface: #151e2e;
-  --xz-surface-muted: #1c283d;
-  --xz-surface-hover: #23324b;
-  --xz-header-bg: rgb(16 24 39 / 84%);
+  --xz-canvas: #0c1618;
+  --xz-surface: #132226;
+  --xz-surface-muted: #1a2d33;
+  --xz-surface-hover: #213940;
+  --xz-header-bg: rgb(14 26 29 / 84%);
 
-  --xz-text: #e6edf7;
-  --xz-text-muted: #94a3b8;
-  --xz-border: #263449;
-  --xz-border-strong: #364966;
+  --xz-text: #e4f1f2;
+  --xz-text-muted: #8eaab0;
+  --xz-border: #223940;
+  --xz-border-strong: #325059;
 
-  --xz-primary: #63a8ff;
-  --xz-primary-hover: #88beff;
-  --xz-primary-soft: #1c3152;
-  --xz-primary-border: #2b4c7e;
-  --xz-primary-text: #0d131f;
-  --xz-code-fg: #8ec0ff;
-  --xz-selection-bg: rgb(99 168 255 / 36%);
-  --xz-selection-tinted-bg: rgb(99 168 255 / 46%);
+  --xz-primary: #67d1d5;
+  --xz-primary-hover: #88dfe2;
+  --xz-primary-soft: #15353a;
+  --xz-primary-border: #21535a;
+  --xz-primary-text: #0c1618;
+  --xz-code-fg: #8ce0e3;
+  --xz-selection-bg: rgb(103 209 213 / 32%);
+  --xz-selection-tinted-bg: rgb(103 209 213 / 44%);
 
-  --xz-warm: #ffa257;
-  --xz-warm-soft: #332218;
-  --xz-warm-border: #543622;
+  --xz-warm: #ff8676;
+  --xz-warm-soft: #341d1c;
+  --xz-warm-border: #572e2c;
 
-  --xz-banner-gradient: linear-gradient(135deg, #132038 0%, #161f30 55%, #291d22 100%);
+  --xz-banner-gradient: linear-gradient(135deg, #10282c 0%, #142226 55%, #2b1a1c 100%);
   --xz-banner-bg-opacity: 0.16;
 
-  --xz-info: #63a8ff;
-  --xz-info-bg: #162640;
+  --xz-info: #67d1d5;
+  --xz-info-bg: #122d32;
   --xz-success: #4ade80;
   --xz-success-bg: #132a20;
   --xz-warning: #fbbf24;
@@ -44,35 +44,35 @@
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --xz-canvas: #f2f6fc;
+  --xz-canvas: #f1f8f8;
   --xz-surface: #ffffff;
-  --xz-surface-muted: #f4f7fc;
-  --xz-surface-hover: #ebf2fc;
+  --xz-surface-muted: #f3f9f9;
+  --xz-surface-hover: #e7f4f4;
   --xz-header-bg: rgb(255 255 255 / 84%);
 
-  --xz-text: #1a2230;
-  --xz-text-muted: #5b677a;
-  --xz-border: #e1e8f2;
-  --xz-border-strong: #cbd6e6;
+  --xz-text: #172729;
+  --xz-text-muted: #536b6e;
+  --xz-border: #d9eaea;
+  --xz-border-strong: #bdd7d7;
 
-  --xz-primary: #1b6ef3;
-  --xz-primary-hover: #1457c7;
-  --xz-primary-soft: #e8f1ff;
-  --xz-primary-border: #c2daff;
+  --xz-primary: #0e8589;
+  --xz-primary-hover: #0a696c;
+  --xz-primary-soft: #e2f5f5;
+  --xz-primary-border: #b6e2e4;
   --xz-primary-text: #ffffff;
-  --xz-code-fg: #1650b5;
-  --xz-selection-bg: rgb(27 110 243 / 28%);
-  --xz-selection-tinted-bg: rgb(27 110 243 / 36%);
+  --xz-code-fg: #0b6669;
+  --xz-selection-bg: rgb(14 133 137 / 24%);
+  --xz-selection-tinted-bg: rgb(14 133 137 / 34%);
 
-  --xz-warm: #dc6614;
-  --xz-warm-soft: #fff1e6;
-  --xz-warm-border: #fad8bd;
+  --xz-warm: #d94f3d;
+  --xz-warm-soft: #fff0ed;
+  --xz-warm-border: #f8cdc5;
 
-  --xz-banner-gradient: linear-gradient(135deg, #e4efff 0%, #f4f8ff 52%, #ffefe2 100%);
+  --xz-banner-gradient: linear-gradient(135deg, #dff4f4 0%, #f3fafa 52%, #ffede9 100%);
   --xz-banner-bg-opacity: 0.11;
 
-  --xz-info: #1b6ef3;
-  --xz-info-bg: #eef5ff;
+  --xz-info: #0e8589;
+  --xz-info-bg: #eaf7f7;
   --xz-success: #15804a;
   --xz-success-bg: #ecfdf3;
   --xz-warning: #c26a0a;
@@ -80,8 +80,8 @@
   --xz-danger: #d1293d;
   --xz-danger-bg: #fef1f2;
 
-  --xz-card-shadow: 0 4px 24px -4px rgb(22 50 92 / 6%);
-  --xz-card-shadow-hover: 0 10px 28px -6px rgb(27 110 243 / 13%);
+  --xz-card-shadow: 0 4px 24px -4px rgb(14 74 77 / 6%);
+  --xz-card-shadow-hover: 0 10px 28px -6px rgb(14 133 137 / 13%);
 
   --xz-radius-sm: 6px;
   --xz-radius: 10px;
@@ -173,7 +173,7 @@ h5, h6 {
 article > h2,
 .xz-content-home h2 {
   padding-left: 14px;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="24" viewBox="0 0 4 24"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="%231b6ef3"/><stop offset="100%" stop-color="%23f0822b"/></linearGradient></defs><rect width="4" height="24" rx="2" fill="url(%23g)"/></svg>');
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="24" viewBox="0 0 4 24"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="%230e8589"/><stop offset="100%" stop-color="%23e05a47"/></linearGradient></defs><rect width="4" height="24" rx="2" fill="url(%23g)"/></svg>');
   background-repeat: no-repeat;
   background-size: 4px 1.08em;
   background-position: 0 0.16em;
@@ -1602,7 +1602,7 @@ ol.square {
 .xz-modal-backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgb(8 14 26 / 82%);
+  background-color: rgb(6 18 20 / 82%);
   backdrop-filter: blur(6px);
   cursor: zoom-out;
 }
