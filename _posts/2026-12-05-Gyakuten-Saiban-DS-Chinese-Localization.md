@@ -1,9 +1,9 @@
 ---
 date: 2026-12-05 22:16
 head_image: 724e8ad2ac84a457f72f930445a35051.webp
-head_image_height: 192
+head_image_height: 768
 head_image_width: 384
-info: 查缺补漏。
+info: 一斤鸭梨。
 last_modified_at: 2026-12-06 15:15
 links: 
   - - https://github.com/Qi-Busiyi-Hanhuazu/GyakutenSaibanDSChsLocalization
